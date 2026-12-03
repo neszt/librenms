@@ -1,0 +1,247 @@
+HIOSO-EPON-MIB DEFINITIONS ::= BEGIN
+IMPORTS
+    MODULE-IDENTITY, OBJECT-TYPE, Integer32, enterprises FROM SNMPv2-SMI
+    DisplayString FROM SNMPv2-TC;
+hiosoEpon MODULE-IDENTITY
+    LAST-UPDATED "202611170000Z"
+    ORGANIZATION "LibreNMS contributors"
+    CONTACT-INFO "https://github.com/librenms/librenms"
+    DESCRIPTION
+        "Community-authored subset, not an official manufacturer MIB.
+         Derived from the public KusumaVisionNMS HiOSO implementation,
+         then verified with actual HA7302C v7.58/v8.04 reads and the
+         vendor web interface. Only used monitoring objects are defined.
+         Optical values are decimal ASCII strings; na means unavailable.
+         Table indexes are preserved, not reconstructed from ONU counts."
+    REVISION "202611170000Z"
+    DESCRIPTION "Initial HA7302C monitoring subset."
+    ::= { enterprises 25355 }
+hiosoObjects OBJECT IDENTIFIER ::= { hiosoEpon 3 }
+hiosoSystem OBJECT IDENTIFIER ::= { hiosoObjects 1 }
+hiosoCards OBJECT IDENTIFIER ::= { hiosoSystem 8 }
+hiosoNetwork OBJECT IDENTIFIER ::= { hiosoObjects 2 }
+hiosoEponObjects OBJECT IDENTIFIER ::= { hiosoNetwork 6 }
+hiosoOnuObjects OBJECT IDENTIFIER ::= { hiosoEponObjects 3 }
+hiosoDdmObjects OBJECT IDENTIFIER ::= { hiosoEponObjects 14 }
+
+hiosoFirmwareTable OBJECT-TYPE
+    SYNTAX SEQUENCE OF HiosoFirmwareEntry
+    MAX-ACCESS not-accessible
+    STATUS current
+    DESCRIPTION "Verified monitoring table."
+    ::= { hiosoCards 1 }
+hiosoFirmwareEntry OBJECT-TYPE
+    SYNTAX HiosoFirmwareEntry
+    MAX-ACCESS not-accessible
+    STATUS current
+    DESCRIPTION "One indexed monitored entity."
+    INDEX { hiosoCardIndex }
+    ::= { hiosoFirmwareTable 1 }
+HiosoFirmwareEntry ::= SEQUENCE {
+    hiosoCardIndex Integer32,
+    hiosoFirmwareSignature DisplayString
+}
+hiosoCardIndex OBJECT-TYPE
+    SYNTAX Integer32
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "Card index."
+    ::= { hiosoFirmwareEntry 1 }
+hiosoFirmwareSignature OBJECT-TYPE
+    SYNTAX DisplayString
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "Firmware/model/serial separated by slash."
+    ::= { hiosoFirmwareEntry 2 }
+
+hiosoPonOpticalTable OBJECT-TYPE
+    SYNTAX SEQUENCE OF HiosoPonOpticalEntry
+    MAX-ACCESS not-accessible
+    STATUS current
+    DESCRIPTION "Verified monitoring table."
+    ::= { hiosoDdmObjects 1 }
+hiosoPonOpticalEntry OBJECT-TYPE
+    SYNTAX HiosoPonOpticalEntry
+    MAX-ACCESS not-accessible
+    STATUS current
+    DESCRIPTION "One indexed monitored entity."
+    INDEX { hiosoPonCardIndex, hiosoPonPortIndex }
+    ::= { hiosoPonOpticalTable 1 }
+HiosoPonOpticalEntry ::= SEQUENCE {
+    hiosoPonCardIndex Integer32,
+    hiosoPonPortIndex Integer32,
+    hiosoPonTxPower DisplayString,
+    hiosoPonVoltage DisplayString,
+    hiosoPonBiasCurrent DisplayString,
+    hiosoPonTemperature DisplayString
+}
+hiosoPonCardIndex OBJECT-TYPE
+    SYNTAX Integer32
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "Card index."
+    ::= { hiosoPonOpticalEntry 1 }
+hiosoPonPortIndex OBJECT-TYPE
+    SYNTAX Integer32
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "PON index."
+    ::= { hiosoPonOpticalEntry 2 }
+hiosoPonTxPower OBJECT-TYPE
+    SYNTAX DisplayString
+    UNITS "dBm"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "PON transmitted optical power, decimal string or na."
+    ::= { hiosoPonOpticalEntry 3 }
+hiosoPonVoltage OBJECT-TYPE
+    SYNTAX DisplayString
+    UNITS "volts"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "PON transceiver voltage, decimal string or na."
+    ::= { hiosoPonOpticalEntry 4 }
+hiosoPonBiasCurrent OBJECT-TYPE
+    SYNTAX DisplayString
+    UNITS "milliamperes"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "PON laser bias, decimal string or na."
+    ::= { hiosoPonOpticalEntry 5 }
+hiosoPonTemperature OBJECT-TYPE
+    SYNTAX DisplayString
+    UNITS "degrees Celsius"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "PON transceiver temperature, decimal string or na."
+    ::= { hiosoPonOpticalEntry 6 }
+
+hiosoOnuOpticalTable OBJECT-TYPE
+    SYNTAX SEQUENCE OF HiosoOnuOpticalEntry
+    MAX-ACCESS not-accessible
+    STATUS current
+    DESCRIPTION "Verified monitoring table."
+    ::= { hiosoDdmObjects 2 }
+hiosoOnuOpticalEntry OBJECT-TYPE
+    SYNTAX HiosoOnuOpticalEntry
+    MAX-ACCESS not-accessible
+    STATUS current
+    DESCRIPTION "One indexed monitored entity."
+    INDEX { hiosoOpticalCardIndex, hiosoOpticalPonIndex, hiosoOpticalOnuIndex }
+    ::= { hiosoOnuOpticalTable 1 }
+HiosoOnuOpticalEntry ::= SEQUENCE {
+    hiosoOpticalCardIndex Integer32,
+    hiosoOpticalPonIndex Integer32,
+    hiosoOpticalOnuIndex Integer32,
+    hiosoOnuTxPower DisplayString,
+    hiosoOnuVoltage DisplayString,
+    hiosoOnuBiasCurrent DisplayString,
+    hiosoOnuTemperature DisplayString,
+    hiosoOnuRxPower DisplayString
+}
+hiosoOpticalCardIndex OBJECT-TYPE
+    SYNTAX Integer32
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "Card index."
+    ::= { hiosoOnuOpticalEntry 1 }
+hiosoOpticalPonIndex OBJECT-TYPE
+    SYNTAX Integer32
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "PON index."
+    ::= { hiosoOnuOpticalEntry 2 }
+hiosoOpticalOnuIndex OBJECT-TYPE
+    SYNTAX Integer32
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "ONU index."
+    ::= { hiosoOnuOpticalEntry 3 }
+hiosoOnuTxPower OBJECT-TYPE
+    SYNTAX DisplayString
+    UNITS "dBm"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "ONU transmitted optical power, decimal string or na."
+    ::= { hiosoOnuOpticalEntry 4 }
+hiosoOnuVoltage OBJECT-TYPE
+    SYNTAX DisplayString
+    UNITS "volts"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "ONU voltage, decimal string or na."
+    ::= { hiosoOnuOpticalEntry 5 }
+hiosoOnuBiasCurrent OBJECT-TYPE
+    SYNTAX DisplayString
+    UNITS "milliamperes"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "ONU laser bias, decimal string or na."
+    ::= { hiosoOnuOpticalEntry 6 }
+hiosoOnuTemperature OBJECT-TYPE
+    SYNTAX DisplayString
+    UNITS "degrees Celsius"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "ONU temperature, decimal string or na."
+    ::= { hiosoOnuOpticalEntry 7 }
+hiosoOnuRxPower OBJECT-TYPE
+    SYNTAX DisplayString
+    UNITS "dBm"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "ONU received optical power, decimal string or na."
+    ::= { hiosoOnuOpticalEntry 8 }
+
+hiosoOnuTable OBJECT-TYPE
+    SYNTAX SEQUENCE OF HiosoOnuEntry
+    MAX-ACCESS not-accessible
+    STATUS current
+    DESCRIPTION "Verified monitoring table."
+    ::= { hiosoOnuObjects 2 }
+hiosoOnuEntry OBJECT-TYPE
+    SYNTAX HiosoOnuEntry
+    MAX-ACCESS not-accessible
+    STATUS current
+    DESCRIPTION "One indexed monitored entity."
+    INDEX { hiosoOnuCardIndex, hiosoOnuPonIndex, hiosoOnuIndex }
+    ::= { hiosoOnuTable 1 }
+HiosoOnuEntry ::= SEQUENCE {
+    hiosoOnuCardIndex Integer32,
+    hiosoOnuPonIndex Integer32,
+    hiosoOnuIndex Integer32,
+    hiosoOnuName DisplayString,
+    hiosoOnuLinkState INTEGER { up(1), down(2) }
+}
+hiosoOnuCardIndex OBJECT-TYPE
+    SYNTAX Integer32
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "Card index."
+    ::= { hiosoOnuEntry 1 }
+hiosoOnuPonIndex OBJECT-TYPE
+    SYNTAX Integer32
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "PON index."
+    ::= { hiosoOnuEntry 2 }
+hiosoOnuIndex OBJECT-TYPE
+    SYNTAX Integer32
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "ONU index."
+    ::= { hiosoOnuEntry 3 }
+hiosoOnuName OBJECT-TYPE
+    SYNTAX DisplayString
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "Operator assigned ONU label, not used as a sensor identity."
+    ::= { hiosoOnuEntry 37 }
+hiosoOnuLinkState OBJECT-TYPE
+    SYNTAX INTEGER { up(1), down(2) }
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION "ONU operational link state. Distinct from authorization/activation."
+    ::= { hiosoOnuEntry 39 }
+
+END
