@@ -1,0 +1,224 @@
+modules:
+  os:
+    sysDescr_regex: /^(?<version>3\.[0-9]+)$/
+    hardware_template: LAN Controller v2 (HOME)
+  sensors:
+    temperature:
+      data:
+      - oid: TINYCONTROL-LC2-MIB::boardTemperature
+        num_oid: .1.3.6.1.4.1.17095.4.1.{{ $index }}
+        index: boardTemperature.{{ $index }}
+        descr: Board temperature
+        divisor: 10
+      - oid: TINYCONTROL-LC2-MIB::ds18b20Temperature1
+        num_oid: .1.3.6.1.4.1.17095.5.1.{{ $index }}
+        index: ds18b20Temperature1.{{ $index }}
+        descr: INP6 DS18B20
+        divisor: 10
+        skip_values:
+        - oid: TINYCONTROL-LC2-MIB::ds18b20Temperature1
+          op: '='
+          value: -600
+      - oid: TINYCONTROL-LC2-MIB::ds18b20Temperature2
+        num_oid: .1.3.6.1.4.1.17095.5.2.{{ $index }}
+        index: ds18b20Temperature2.{{ $index }}
+        descr: INP7 DS18B20
+        divisor: 10
+        skip_values:
+        - oid: TINYCONTROL-LC2-MIB::ds18b20Temperature2
+          op: '='
+          value: -600
+      - oid: TINYCONTROL-LC2-MIB::ds18b20Temperature3
+        num_oid: .1.3.6.1.4.1.17095.5.3.{{ $index }}
+        index: ds18b20Temperature3.{{ $index }}
+        descr: INP8 DS18B20
+        divisor: 10
+        skip_values:
+        - oid: TINYCONTROL-LC2-MIB::ds18b20Temperature3
+          op: '='
+          value: -600
+      - oid: TINYCONTROL-LC2-MIB::ds18b20Temperature4
+        num_oid: .1.3.6.1.4.1.17095.5.4.{{ $index }}
+        index: ds18b20Temperature4.{{ $index }}
+        descr: INP9 DS18B20
+        divisor: 10
+        skip_values:
+        - oid: TINYCONTROL-LC2-MIB::ds18b20Temperature4
+          op: '='
+          value: -600
+      - oid: TINYCONTROL-LC2-MIB::ds18b20Temperature5
+        num_oid: .1.3.6.1.4.1.17095.5.5.{{ $index }}
+        index: ds18b20Temperature5.{{ $index }}
+        descr: INP10 DS18B20
+        divisor: 10
+        skip_values:
+        - oid: TINYCONTROL-LC2-MIB::ds18b20Temperature5
+          op: '='
+          value: -600
+      - oid: TINYCONTROL-LC2-MIB::ds18b20Temperature6
+        num_oid: .1.3.6.1.4.1.17095.5.6.{{ $index }}
+        index: ds18b20Temperature6.{{ $index }}
+        descr: INP11 DS18B20
+        divisor: 10
+        skip_values:
+        - oid: TINYCONTROL-LC2-MIB::ds18b20Temperature6
+          op: '='
+          value: -600
+    voltage:
+      data:
+      - oid: TINYCONTROL-LC2-MIB::supplyVoltage
+        num_oid: .1.3.6.1.4.1.17095.4.2.{{ $index }}
+        index: supplyVoltage.{{ $index }}
+        descr: Supply voltage
+        divisor: 10
+      - oid: TINYCONTROL-LC2-MIB::input1Voltage
+        num_oid: .1.3.6.1.4.1.17095.4.3.{{ $index }}
+        index: input1Voltage.{{ $index }}
+        descr: INP1 voltage
+        divisor: 100
+      - oid: TINYCONTROL-LC2-MIB::input2Voltage
+        num_oid: .1.3.6.1.4.1.17095.4.4.{{ $index }}
+        index: input2Voltage.{{ $index }}
+        descr: INP2 voltage
+        divisor: 100
+      - oid: TINYCONTROL-LC2-MIB::input5Voltage
+        num_oid: .1.3.6.1.4.1.17095.4.7.{{ $index }}
+        index: input5Voltage.{{ $index }}
+        descr: INP5 voltage
+        divisor: 10
+    current:
+      data:
+      - oid: TINYCONTROL-LC2-MIB::input4Current
+        num_oid: .1.3.6.1.4.1.17095.4.6.{{ $index }}
+        index: input4Current.{{ $index }}
+        descr: INP4 current
+        divisor: 100
+    power:
+      data:
+      - oid: TINYCONTROL-LC2-MIB::measuredPower
+        num_oid: .1.3.6.1.4.1.17095.7.1.{{ $index }}
+        index: measuredPower.{{ $index }}
+        descr: INP4 x INP5 power
+        divisor: 1000
+    state:
+      data:
+      - oid: TINYCONTROL-LC2-MIB::output0Level
+        num_oid: .1.3.6.1.4.1.17095.3.1.{{ $index }}
+        index: output0Level.{{ $index }}
+        descr: OUT0 logic level
+        state_name: tinycontrolLogicLevel
+        states:
+        - value: 0
+          descr: low
+          generic: 0
+        - value: 1
+          descr: high
+          generic: 0
+      - oid: TINYCONTROL-LC2-MIB::output1Level
+        num_oid: .1.3.6.1.4.1.17095.3.2.{{ $index }}
+        index: output1Level.{{ $index }}
+        descr: OUT1 logic level
+        state_name: tinycontrolLogicLevel
+        states:
+        - value: 0
+          descr: low
+          generic: 0
+        - value: 1
+          descr: high
+          generic: 0
+      - oid: TINYCONTROL-LC2-MIB::output2Level
+        num_oid: .1.3.6.1.4.1.17095.3.3.{{ $index }}
+        index: output2Level.{{ $index }}
+        descr: OUT2 logic level
+        state_name: tinycontrolLogicLevel
+        states:
+        - value: 0
+          descr: low
+          generic: 0
+        - value: 1
+          descr: high
+          generic: 0
+      - oid: TINYCONTROL-LC2-MIB::output3Level
+        num_oid: .1.3.6.1.4.1.17095.3.4.{{ $index }}
+        index: output3Level.{{ $index }}
+        descr: OUT3 logic level
+        state_name: tinycontrolLogicLevel
+        states:
+        - value: 0
+          descr: low
+          generic: 0
+        - value: 1
+          descr: high
+          generic: 0
+      - oid: TINYCONTROL-LC2-MIB::output4Level
+        num_oid: .1.3.6.1.4.1.17095.3.5.{{ $index }}
+        index: output4Level.{{ $index }}
+        descr: OUT4 logic level
+        state_name: tinycontrolLogicLevel
+        states:
+        - value: 0
+          descr: low
+          generic: 0
+        - value: 1
+          descr: high
+          generic: 0
+      - oid: TINYCONTROL-LC2-MIB::output5Level
+        num_oid: .1.3.6.1.4.1.17095.3.6.{{ $index }}
+        index: output5Level.{{ $index }}
+        descr: OUT5 logic level
+        state_name: tinycontrolLogicLevel
+        states:
+        - value: 0
+          descr: low
+          generic: 0
+        - value: 1
+          descr: high
+          generic: 0
+      - oid: TINYCONTROL-LC2-MIB::input1Level
+        num_oid: .1.3.6.1.4.1.17095.10.1.{{ $index }}
+        index: input1Level.{{ $index }}
+        descr: INP1D logic level
+        state_name: tinycontrolLogicLevel
+        states:
+        - value: 0
+          descr: low
+          generic: 0
+        - value: 1
+          descr: high
+          generic: 0
+      - oid: TINYCONTROL-LC2-MIB::input2Level
+        num_oid: .1.3.6.1.4.1.17095.10.2.{{ $index }}
+        index: input2Level.{{ $index }}
+        descr: INP2D logic level
+        state_name: tinycontrolLogicLevel
+        states:
+        - value: 0
+          descr: low
+          generic: 0
+        - value: 1
+          descr: high
+          generic: 0
+      - oid: TINYCONTROL-LC2-MIB::input3Level
+        num_oid: .1.3.6.1.4.1.17095.10.3.{{ $index }}
+        index: input3Level.{{ $index }}
+        descr: INP3D logic level
+        state_name: tinycontrolLogicLevel
+        states:
+        - value: 0
+          descr: low
+          generic: 0
+        - value: 1
+          descr: high
+          generic: 0
+      - oid: TINYCONTROL-LC2-MIB::input4Level
+        num_oid: .1.3.6.1.4.1.17095.10.4.{{ $index }}
+        index: input4Level.{{ $index }}
+        descr: INP4D logic level
+        state_name: tinycontrolLogicLevel
+        states:
+        - value: 0
+          descr: low
+          generic: 0
+        - value: 1
+          descr: high
+          generic: 0
