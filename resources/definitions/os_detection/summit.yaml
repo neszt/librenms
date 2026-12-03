@@ -1,0 +1,12 @@
+os: summit
+text: 'Summit Development BT'
+type: wireless
+over:
+    - { graph: device_wireless_rssi, text: 'Received Signal' }
+    - { graph: device_wireless_snr, text: 'Eb/No' }
+    - { graph: device_wireless_rate, text: 'Radio Rates' }
+    - { graph: device_temperature, text: 'Temperature' }
+discovery:
+    -
+        sysObjectID_regex: '/^\.1\.3\.6\.1\.4\.1\.23688\.1\.1$/'
+        sysDescr: 'SUMMIT DEVELOPMENT'
