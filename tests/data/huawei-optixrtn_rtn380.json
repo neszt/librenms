@@ -1,0 +1,23 @@
+{
+    "os": {
+        "discovery": {
+            "devices": [
+                {
+                    "sysName": "rtn380-lab",
+                    "sysObjectID": ".1.3.6.1.4.1.2011.2.25.1",
+                    "sysDescr": "",
+                    "sysContact": "Huawei Technologies Ltd. Co.",
+                    "version": null,
+                    "hardware": null,
+                    "features": null,
+                    "location": "Lab",
+                    "os": "huawei-optixrtn",
+                    "type": "network",
+                    "serial": null,
+                    "icon": "huawei.svg"
+                }
+            ]
+        },
+        "poller": "matches discovery"
+    }
+}
