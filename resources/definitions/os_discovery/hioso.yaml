@@ -1,0 +1,88 @@
+modules:
+    os:
+        hardware: HIOSO-EPON-MIB::hiosoFirmwareSignature.1
+        hardware_regex: /^[^\/]+\/(?<hardware>[^\/]+)\//
+        version: HIOSO-EPON-MIB::hiosoFirmwareSignature.1
+        version_regex: /^(?<version>[^\/]+)\//
+        serial: HIOSO-EPON-MIB::hiosoFirmwareSignature.1
+        serial_regex: /^[^\/]+\/[^\/]+\/(?<serial>.+)$/
+    sensors:
+        dbm:
+            data:
+                -   oid: HIOSO-EPON-MIB::hiosoPonOpticalTable
+                    value: HIOSO-EPON-MIB::hiosoPonTxPower
+                    num_oid: .1.3.6.1.4.1.25355.3.2.6.14.1.1.3.{{ $index }}
+                    index: pon-tx.{{ $index }}
+                    descr: PON {{ $subindex1 }} TX
+                    group: PON optics
+                -   oid: HIOSO-EPON-MIB::hiosoOnuOpticalTable
+                    value: HIOSO-EPON-MIB::hiosoOnuTxPower
+                    num_oid: .1.3.6.1.4.1.25355.3.2.6.14.2.1.4.{{ $index }}
+                    index: onu-tx.{{ $index }}
+                    descr: PON {{ $subindex1 }} ONU {{ $subindex2 }} TX
+                    group: ONU optics
+                -   oid: HIOSO-EPON-MIB::hiosoOnuOpticalTable
+                    value: HIOSO-EPON-MIB::hiosoOnuRxPower
+                    num_oid: .1.3.6.1.4.1.25355.3.2.6.14.2.1.8.{{ $index }}
+                    index: onu-rx.{{ $index }}
+                    descr: PON {{ $subindex1 }} ONU {{ $subindex2 }} RX
+                    group: ONU optics
+        voltage:
+            data:
+                -   oid: HIOSO-EPON-MIB::hiosoPonOpticalTable
+                    value: HIOSO-EPON-MIB::hiosoPonVoltage
+                    num_oid: .1.3.6.1.4.1.25355.3.2.6.14.1.1.4.{{ $index }}
+                    index: pon-voltage.{{ $index }}
+                    descr: PON {{ $subindex1 }} voltage
+                    group: PON optics
+                -   oid: HIOSO-EPON-MIB::hiosoOnuOpticalTable
+                    value: HIOSO-EPON-MIB::hiosoOnuVoltage
+                    num_oid: .1.3.6.1.4.1.25355.3.2.6.14.2.1.5.{{ $index }}
+                    index: onu-voltage.{{ $index }}
+                    descr: PON {{ $subindex1 }} ONU {{ $subindex2 }} voltage
+                    group: ONU optics
+        current:
+            data:
+                -   oid: HIOSO-EPON-MIB::hiosoPonOpticalTable
+                    value: HIOSO-EPON-MIB::hiosoPonBiasCurrent
+                    num_oid: .1.3.6.1.4.1.25355.3.2.6.14.1.1.5.{{ $index }}
+                    index: pon-bias.{{ $index }}
+                    descr: PON {{ $subindex1 }} laser bias
+                    group: PON optics
+                    divisor: 1000
+                -   oid: HIOSO-EPON-MIB::hiosoOnuOpticalTable
+                    value: HIOSO-EPON-MIB::hiosoOnuBiasCurrent
+                    num_oid: .1.3.6.1.4.1.25355.3.2.6.14.2.1.6.{{ $index }}
+                    index: onu-bias.{{ $index }}
+                    descr: PON {{ $subindex1 }} ONU {{ $subindex2 }} laser bias
+                    group: ONU optics
+                    divisor: 1000
+        temperature:
+            data:
+                -   oid: HIOSO-EPON-MIB::hiosoPonOpticalTable
+                    value: HIOSO-EPON-MIB::hiosoPonTemperature
+                    num_oid: .1.3.6.1.4.1.25355.3.2.6.14.1.1.6.{{ $index }}
+                    index: pon-temp.{{ $index }}
+                    descr: PON {{ $subindex1 }} temperature
+                    group: PON optics
+                -   oid: HIOSO-EPON-MIB::hiosoOnuOpticalTable
+                    value: HIOSO-EPON-MIB::hiosoOnuTemperature
+                    num_oid: .1.3.6.1.4.1.25355.3.2.6.14.2.1.7.{{ $index }}
+                    index: onu-temp.{{ $index }}
+                    descr: PON {{ $subindex1 }} ONU {{ $subindex2 }} temperature
+                    group: ONU optics
+        state:
+            data:
+                -   oid: HIOSO-EPON-MIB::hiosoOnuTable
+                    value: HIOSO-EPON-MIB::hiosoOnuLinkState
+                    num_oid: .1.3.6.1.4.1.25355.3.2.6.3.2.1.39.{{ $index }}
+                    descr: PON {{ $subindex1 }} ONU {{ $subindex2 }} link
+                    group: ONU status
+                    state_name: hiosoOnuLinkState
+                    states:
+                        -   value: 1
+                            descr: up
+                            generic: 0
+                        -   value: 2
+                            descr: down
+                            generic: 2
