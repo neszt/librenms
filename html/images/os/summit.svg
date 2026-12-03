@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Summit Development antenna emblem</title>
+  <desc>Summit Development antenna emblem represented as vector paths.</desc>
+  <g fill="#002279">
+    <path d="M26.85 9.91h9.69v9.99h-9.69z"/>
+    <path d="M16.79 21.03h9.9v4.67c0 2.3.76 4.4 2.11 6.3l5.2 7c1.8 2.4 2.3 5 2.3 7 0 4.7-2.4 9.1-6.6 9.1H14.95V47h8.05c2.6 0 4.1-.8 4.2-2.5.1-1.7-.6-3.3-1.9-5.1l-6.4-8.4c-1.4-2.1-2.11-4.6-2.11-7.1z"/>
+    <path d="M31.69 27.57h9.75c4.96 4.73 7.61 11.83 7.61 19.33 0 2.9-.55 5.65-1.7 8.2H35.88c2.47-3.5 3.57-6.4 3.57-9.1 0-3.9-1.45-7.3-3.75-10.8z"/>
+  </g>
+</svg>

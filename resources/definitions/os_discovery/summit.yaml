@@ -1,0 +1,103 @@
+modules:
+    os:
+        hardware: Summitd::type.0
+        hardware_regex: '/^(?<hardware>.*?)\s+#/'
+        version: Summitd::type.0
+        version_regex: '/ver:(?<version>\S+)/'
+        serial: Summitd::mannum.0
+    sensors:
+        temperature:
+            data:
+                -
+                    oid: Summitd::temperature
+                    num_oid: '.1.3.6.1.4.1.23688.1.1.8.{{ $index }}'
+                    descr: 'Radio Temperature'
+        voltage:
+            data:
+                -
+                    oid: Summitd::powerInputVoltage
+                    num_oid: '.1.3.6.1.4.1.23688.1.1.35.{{ $index }}'
+                    descr: 'DC Input'
+        state:
+            data:
+                -
+                    oid: Summitd::condition
+                    num_oid: '.1.3.6.1.4.1.23688.1.1.2.{{ $index }}'
+                    index: 'condition.{{ $index }}'
+                    descr: 'Radio Condition'
+                    state_name: summitCondition
+                    states:
+                        - { value: 1, descr: OK, generic: 0 }
+                        - { value: 2, descr: Error, generic: 2 }
+                        - { value: 3, descr: Warning, generic: 1 }
+                -
+                    oid: Summitd::atpc
+                    num_oid: '.1.3.6.1.4.1.23688.1.1.18.{{ $index }}'
+                    index: 'atpc.{{ $index }}'
+                    descr: 'Automatic Transmit Power Control'
+                    state_name: summitAtpc
+                    states:
+                        - { value: 1, descr: Enabled, generic: 0 }
+                        - { value: 2, descr: Disabled, generic: 0 }
+                -
+                    oid: Summitd::acm
+                    num_oid: '.1.3.6.1.4.1.23688.1.1.20.{{ $index }}'
+                    index: 'acm.{{ $index }}'
+                    descr: 'Adaptive Coding and Modulation'
+                    state_name: summitAcm
+                    states:
+                        - { value: 1, descr: Enabled, generic: 0 }
+                        - { value: 2, descr: Disabled, generic: 0 }
+                -
+                    oid: Summitd::txModulation
+                    num_oid: '.1.3.6.1.4.1.23688.1.1.21.{{ $index }}'
+                    index: 'txModulation.{{ $index }}'
+                    descr: 'TX Modulation'
+                    state_name: summitTxModulation
+                    states:
+                        - { value: 1, descr: 2-QAM, generic: 0 }
+                        - { value: 2, descr: 4-QAM, generic: 0 }
+                        - { value: 3, descr: 8-QAM, generic: 0 }
+                        - { value: 4, descr: 16-QAM, generic: 0 }
+                        - { value: 5, descr: 32-QAM, generic: 0 }
+                        - { value: 6, descr: 64-QAM, generic: 0 }
+                        - { value: 7, descr: 128-QAM, generic: 0 }
+                        - { value: 8, descr: 256-QAM, generic: 0 }
+                        - { value: 9, descr: 512-QAM, generic: 0 }
+                        - { value: 10, descr: 1024-QAM, generic: 0 }
+                -
+                    oid: Summitd::rxModulation
+                    num_oid: '.1.3.6.1.4.1.23688.1.1.22.{{ $index }}'
+                    index: 'rxModulation.{{ $index }}'
+                    descr: 'RX Modulation'
+                    state_name: summitRxModulation
+                    states:
+                        - { value: 1, descr: 2-QAM, generic: 0 }
+                        - { value: 2, descr: 4-QAM, generic: 0 }
+                        - { value: 3, descr: 8-QAM, generic: 0 }
+                        - { value: 4, descr: 16-QAM, generic: 0 }
+                        - { value: 5, descr: 32-QAM, generic: 0 }
+                        - { value: 6, descr: 64-QAM, generic: 0 }
+                        - { value: 7, descr: 128-QAM, generic: 0 }
+                        - { value: 8, descr: 256-QAM, generic: 0 }
+                        - { value: 9, descr: 512-QAM, generic: 0 }
+                        - { value: 10, descr: 1024-QAM, generic: 0 }
+                -
+                    oid: Summitd::portBackup
+                    num_oid: '.1.3.6.1.4.1.23688.1.1.33.{{ $index }}'
+                    index: 'portBackup.{{ $index }}'
+                    descr: 'Traffic Path'
+                    state_name: summitTrafficPath
+                    states:
+                        - { value: 1, descr: 'Main Radio', generic: 0 }
+                        - { value: 2, descr: 'Backup Radio', generic: 1 }
+                -
+                    oid: Summitd::powerSupplySource
+                    num_oid: '.1.3.6.1.4.1.23688.1.1.34.{{ $index }}'
+                    index: 'powerSupplySource.{{ $index }}'
+                    descr: 'Power Supply Source'
+                    state_name: summitPowerSource
+                    states:
+                        - { value: 1, descr: Eth1, generic: 0 }
+                        - { value: 2, descr: Eth2, generic: 0 }
+                        - { value: 3, descr: PWR, generic: 0 }
