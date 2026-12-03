@@ -1,0 +1,246 @@
+TINYCONTROL-LC2-MIB DEFINITIONS ::= BEGIN
+
+IMPORTS
+    MODULE-IDENTITY, OBJECT-TYPE, OBJECT-IDENTITY, Integer32, enterprises
+        FROM SNMPv2-SMI;
+
+tinycontrolLc2 MODULE-IDENTITY
+    LAST-UPDATED "202611170000Z"
+    ORGANIZATION "LibreNMS contributors"
+    CONTACT-INFO "https://github.com/librenms/librenms"
+    DESCRIPTION
+        "Community-authored module, not an original vendor MIB.
+         OIDs follow the official Tinycontrol LAN Controller v2 manual,
+         HOME 3.13+/ISP 2.09+, page 24. Integer wire types and OUT5 were
+         verified on hardware 2.0 HOME firmware 3.18. Scale factors were
+         checked against the device Control Panel. Only monitored
+         objects are defined. Trap configuration and credentials are
+         deliberately excluded. The separate LibreNMS patch performs
+         no SNMP SET operations."
+    REVISION "202611170000Z"
+    DESCRIPTION "Initial LC2 HOME monitoring definitions."
+    ::= { enterprises 17095 }
+
+digitalOutputs OBJECT-IDENTITY
+    STATUS current
+    DESCRIPTION "LAN Controller v2 monitored object group."
+    ::= { tinycontrolLc2 3 }
+
+analogInputs OBJECT-IDENTITY
+    STATUS current
+    DESCRIPTION "LAN Controller v2 monitored object group."
+    ::= { tinycontrolLc2 4 }
+
+oneWireInputs OBJECT-IDENTITY
+    STATUS current
+    DESCRIPTION "LAN Controller v2 monitored object group."
+    ::= { tinycontrolLc2 5 }
+
+powerMeasurements OBJECT-IDENTITY
+    STATUS current
+    DESCRIPTION "LAN Controller v2 monitored object group."
+    ::= { tinycontrolLc2 7 }
+
+digitalInputs OBJECT-IDENTITY
+    STATUS current
+    DESCRIPTION "LAN Controller v2 monitored object group."
+    ::= { tinycontrolLc2 10 }
+
+boardTemperature OBJECT-TYPE
+    SYNTAX Integer32
+    UNITS "degrees Celsius"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION
+        "Board temperature. Divide the raw reading by 10."
+    ::= { analogInputs 1 }
+
+supplyVoltage OBJECT-TYPE
+    SYNTAX Integer32
+    UNITS "volts"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION
+        "Supply voltage. Divide the raw reading by 10."
+    ::= { analogInputs 2 }
+
+input1Voltage OBJECT-TYPE
+    SYNTAX Integer32
+    UNITS "volts"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION
+        "INP1 voltage. Divide the raw reading by 100."
+    ::= { analogInputs 3 }
+
+input2Voltage OBJECT-TYPE
+    SYNTAX Integer32
+    UNITS "volts"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION
+        "INP2 voltage. Divide the raw reading by 100."
+    ::= { analogInputs 4 }
+
+input4Current OBJECT-TYPE
+    SYNTAX Integer32
+    UNITS "amperes"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION
+        "INP4 current. Divide the raw reading by 100."
+    ::= { analogInputs 6 }
+
+input5Voltage OBJECT-TYPE
+    SYNTAX Integer32
+    UNITS "volts"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION
+        "INP5 voltage. Divide the raw reading by 10."
+    ::= { analogInputs 7 }
+
+ds18b20Temperature1 OBJECT-TYPE
+    SYNTAX Integer32
+    UNITS "degrees Celsius"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION
+        "INP6 DS18B20. Divide the raw reading by 10. A reading of -600 denotes an absent probe on the captured HOME 3.18 device; valid negative temperatures remain supported."
+    ::= { oneWireInputs 1 }
+
+ds18b20Temperature2 OBJECT-TYPE
+    SYNTAX Integer32
+    UNITS "degrees Celsius"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION
+        "INP7 DS18B20. Divide the raw reading by 10. A reading of -600 denotes an absent probe on the captured HOME 3.18 device; valid negative temperatures remain supported."
+    ::= { oneWireInputs 2 }
+
+ds18b20Temperature3 OBJECT-TYPE
+    SYNTAX Integer32
+    UNITS "degrees Celsius"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION
+        "INP8 DS18B20. Divide the raw reading by 10. A reading of -600 denotes an absent probe on the captured HOME 3.18 device; valid negative temperatures remain supported."
+    ::= { oneWireInputs 3 }
+
+ds18b20Temperature4 OBJECT-TYPE
+    SYNTAX Integer32
+    UNITS "degrees Celsius"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION
+        "INP9 DS18B20. Divide the raw reading by 10. A reading of -600 denotes an absent probe on the captured HOME 3.18 device; valid negative temperatures remain supported."
+    ::= { oneWireInputs 4 }
+
+ds18b20Temperature5 OBJECT-TYPE
+    SYNTAX Integer32
+    UNITS "degrees Celsius"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION
+        "INP10 DS18B20. Divide the raw reading by 10. A reading of -600 denotes an absent probe on the captured HOME 3.18 device; valid negative temperatures remain supported."
+    ::= { oneWireInputs 5 }
+
+ds18b20Temperature6 OBJECT-TYPE
+    SYNTAX Integer32
+    UNITS "degrees Celsius"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION
+        "INP11 DS18B20. Divide the raw reading by 10. A reading of -600 denotes an absent probe on the captured HOME 3.18 device; valid negative temperatures remain supported."
+    ::= { oneWireInputs 6 }
+
+measuredPower OBJECT-TYPE
+    SYNTAX Integer32
+    UNITS "watts"
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION
+        "INP4 x INP5 power. Divide the raw reading by 1000."
+    ::= { powerMeasurements 1 }
+
+output0Level OBJECT-TYPE
+    SYNTAX INTEGER { low(0), high(1) }
+    MAX-ACCESS read-write
+    STATUS current
+    DESCRIPTION
+        "OUT0 logic level. Divide the raw reading by 1. Raw SNMP level only; output inversion can change the web UI ON/OFF labels."
+    ::= { digitalOutputs 1 }
+
+output1Level OBJECT-TYPE
+    SYNTAX INTEGER { low(0), high(1) }
+    MAX-ACCESS read-write
+    STATUS current
+    DESCRIPTION
+        "OUT1 logic level. Divide the raw reading by 1. Raw SNMP level only; output inversion can change the web UI ON/OFF labels."
+    ::= { digitalOutputs 2 }
+
+output2Level OBJECT-TYPE
+    SYNTAX INTEGER { low(0), high(1) }
+    MAX-ACCESS read-write
+    STATUS current
+    DESCRIPTION
+        "OUT2 logic level. Divide the raw reading by 1. Raw SNMP level only; output inversion can change the web UI ON/OFF labels."
+    ::= { digitalOutputs 3 }
+
+output3Level OBJECT-TYPE
+    SYNTAX INTEGER { low(0), high(1) }
+    MAX-ACCESS read-write
+    STATUS current
+    DESCRIPTION
+        "OUT3 logic level. Divide the raw reading by 1. Raw SNMP level only; output inversion can change the web UI ON/OFF labels."
+    ::= { digitalOutputs 4 }
+
+output4Level OBJECT-TYPE
+    SYNTAX INTEGER { low(0), high(1) }
+    MAX-ACCESS read-write
+    STATUS current
+    DESCRIPTION
+        "OUT4 logic level. Divide the raw reading by 1. Raw SNMP level only; output inversion can change the web UI ON/OFF labels."
+    ::= { digitalOutputs 5 }
+
+output5Level OBJECT-TYPE
+    SYNTAX INTEGER { low(0), high(1) }
+    MAX-ACCESS read-write
+    STATUS current
+    DESCRIPTION
+        "OUT5 logic level. Divide the raw reading by 1. Raw SNMP level only; output inversion can change the web UI ON/OFF labels."
+    ::= { digitalOutputs 6 }
+
+input1Level OBJECT-TYPE
+    SYNTAX INTEGER { low(0), high(1) }
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION
+        "INP1D logic level. Divide the raw reading by 1."
+    ::= { digitalInputs 1 }
+
+input2Level OBJECT-TYPE
+    SYNTAX INTEGER { low(0), high(1) }
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION
+        "INP2D logic level. Divide the raw reading by 1."
+    ::= { digitalInputs 2 }
+
+input3Level OBJECT-TYPE
+    SYNTAX INTEGER { low(0), high(1) }
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION
+        "INP3D logic level. Divide the raw reading by 1."
+    ::= { digitalInputs 3 }
+
+input4Level OBJECT-TYPE
+    SYNTAX INTEGER { low(0), high(1) }
+    MAX-ACCESS read-only
+    STATUS current
+    DESCRIPTION
+        "INP4D logic level. Divide the raw reading by 1."
+    ::= { digitalInputs 4 }
+
+END
